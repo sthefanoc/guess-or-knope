@@ -19,7 +19,7 @@ A daily *Parks and Recreation* dialogue guessing game inspired by Wordle, styled
 - **Tailwind CSS v4**
 - **Cloudflare Workers (Web Push RFC 8291/8292 + Cron Triggers + KV)**
 - **Vitest + React Testing Library**
-- Lazy-loaded per-season transcript bundles (`public/data/season-1.json` – `season-7.json`) with 15,628 filtered daily puzzle candidates
+- Lazy-loaded per-season transcript bundles (`public/data/season-1.json` – `season-7.json`) with 14,383 filtered daily puzzle candidates (~39 years of dailies)
 
 ## Local Development
 
@@ -44,7 +44,7 @@ node scripts/build-dataset.mjs <scripts-dir> <parks_and_rec_episodes.csv> <parks
 ```
 
 - `<scripts-dir>` holds per-episode transcript CSVs named `s{season}e{NN}.csv` with `Character,Line` columns.
-- Consecutive sentences from the same speaker are merged into a single dialogue turn; non-character labels (`Extra`, `All`, `Music`, …) are anonymized as `Unknown` and never chosen as the daily starting line.
+- Consecutive sentences from the same speaker are merged into a single dialogue turn; non-character labels (`Extra`, `All`, `Music`, …) are anonymized as `Unknown`; only recurring characters (40+ dialogue turns) can speak the daily starting line, so the bonus round stays fair.
 - The daily schedule is a deterministic shuffle seeded with the series premiere date (`2009-04-09`).
 
 ## Cloudflare Web Push Setup (~9:00 AM Daily Reminders)

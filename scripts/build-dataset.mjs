@@ -185,6 +185,7 @@ const episodesMeta = [];
 const seasonFiles = new Map();
 const characterCounts = new Map();
 const rawCandidates = [];
+const episodeLines = [];
 
 for (const file of transcriptFiles) {
   const playableList = playableBySeason.get(file.season) ?? [];
@@ -237,6 +238,14 @@ for (const file of transcriptFiles) {
     lineCount: lines.length,
   });
 
+  episodeLines.push({ season, episode, lines });
+}
+
+// Only recurring characters can speak the daily starting line, so the bonus round
+// ("Guess who said that line") never hinges on a one-scene extra.
+const MIN_TURNS_FOR_STARTING_SPEAKER = 40;
+
+for (const { season, episode, lines } of episodeLines) {
   // Candidate starting lines: always >= 5 lines of context on both sides so the
   // player can freely reveal up to 5 previous / next lines in any combination.
   for (let i = 5; i < lines.length - 5; i++) {
@@ -244,6 +253,7 @@ for (const file of transcriptFiles) {
     const words = text.split(/\s+/);
     if (
       speaker !== 'Unknown' &&
+      (characterCounts.get(speaker) ?? 0) >= MIN_TURNS_FOR_STARTING_SPEAKER &&
       text.length >= 35 &&
       text.length <= 220 &&
       words.length >= 7 &&
