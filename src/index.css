@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --pr-green: #1f4a2c;
+  --pr-green-light: #2b6139;
+  --pr-paper: #fcfbf7;
+  --pr-desk: #e6e2cf;
+  --pr-ink: #1e1d1a;
+  --pr-muted: #5c584f;
+  --pr-rule: #d6cebc;
+  --pr-sticky: #f6d365;
+  --pr-gold: #c88a18;
+  --pr-stamp-green: #166534;
+  --pr-stamp-green-bg: #dcfce7;
+  --pr-stamp-red: #991b1b;
+  --pr-stamp-red-bg: #fee2e2;
+
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--pr-ink);
+  background-color: var(--pr-desk);
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--pr-desk);
+  /* Soft Pawnee park-map grid over a warm parchment desk */
+  background-image:
+    radial-gradient(rgba(31, 74, 44, 0.05) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(205, 196, 170, 0.28) 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+/* Rugged park-signage slab serif for headings */
+.font-display {
+  font-family: "Zilla Slab", "Rockwell", Georgia, serif;
+  letter-spacing: -0.005em;
+}
+
+.font-script {
+  font-family: "Courier Prime", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Three-hole-punched binder page (Leslie would approve) */
+.paper-sheet {
+  background-color: var(--pr-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(31, 74, 44, 0.045) 31px,
+    rgba(31, 74, 44, 0.045) 32px
+  );
+  box-shadow:
+    0 1px 2px rgba(31, 74, 44, 0.08),
+    0 8px 24px -4px rgba(31, 74, 44, 0.12),
+    4px 4px 0 rgba(214, 206, 188, 0.85);
+}
+
+/* Pawnee park-sign header: routed wood stripe under the green banner */
+.park-sign-stripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #c98a1c 0px,
+    #c98a1c 14px,
+    #b57a14 14px,
+    #b57a14 16px
+  );
+}
+
+/* Accessibility: visually hidden utility with focus reveal for skip links */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background-color: var(--pr-green);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* High-contrast focus ring per accessibility best practices */
+:where(a, button, select, input, summary):focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Form controls: prevent iOS zoom and guarantee comfortable touch targets */
+select,
+input,
+button {
+  font: inherit;
+}
+
+select,
+input[type="text"] {
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+@media (pointer: coarse) {
+  select,
+  input[type="text"] {
+    min-height: 52px;
+  }
+}
+
+/* Defer off-screen archive items below the initial modal fold */
+.archive-item-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 52px;
+}
+
+/* Native modal dialog scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(14, 38, 22, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-line-reveal {
+    animation: lineReveal 220ms ease-out;
+  }
+}
+
+@keyframes lineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
