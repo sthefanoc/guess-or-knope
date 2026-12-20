@@ -2,6 +2,11 @@
   "name": "guess-or-knope",
   "main": "worker/index.ts",
   "compatibility_date": "2025-03-01",
+  // Build the Vite app into ./dist before every `wrangler deploy` / `wrangler dev`,
+  // so the assets directory exists even when CI only runs the deploy command.
+  "build": {
+    "command": "pnpm run build"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS"
